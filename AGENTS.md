@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep the Jobaways pitch deck in the URL-driven `/` route with its slide model and visuals under `src/features/pitch-deck`; print mode must preserve the complete deck order.
