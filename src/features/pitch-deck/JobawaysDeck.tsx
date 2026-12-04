@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -34,11 +35,11 @@ type JobawaysDeckProps = {
 
 const slideCount = jobawaysSlides.length;
 
-function SiteStamp({ children }: { children: React.ReactNode }) {
+function SiteStamp({ children }: { children: ReactNode }) {
   return <span className="jwa-site-stamp">{children}</span>;
 }
 
-function WorkIcon({ children }: { children: React.ReactNode }) {
+function WorkIcon({ children }: { children: ReactNode }) {
   return <span className="jwa-work-icon">{children}</span>;
 }
 
@@ -331,6 +332,7 @@ export function JobawaysDeck({ activeIndex, printMode }: JobawaysDeckProps) {
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [scale, setScale] = useState(0.5);
+  const navigate = useNavigate({ from: "/" });
   const stageRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
   const safeIndex = Math.max(0, Math.min(activeIndex, slideCount - 1));
@@ -363,13 +365,8 @@ export function JobawaysDeck({ activeIndex, printMode }: JobawaysDeckProps) {
 
   const goToSlide = (nextIndex: number) => {
     const index = Math.max(0, Math.min(nextIndex, slideCount - 1));
-    void navigateToSlide(index);
+    void navigate({ to: "/", replace: true, search: (previous) => ({ ...previous, slide: index }) });
     setOverviewOpen(false);
-  };
-
-  const navigateToSlide = async (index: number) => {
-    const { useNavigate } = await import("@tanstack/react-router");
-    return useNavigate;
   };
 
   useEffect(() => {
